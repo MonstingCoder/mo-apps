@@ -9,50 +9,290 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteRouteImport } from './routes/_app/route'
+import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppHelloRouteImport } from './routes/_app/hello'
+import { Route as AppMonoteRouteImport } from './routes/_app/monote'
+import { Route as AppMosickRouteImport } from './routes/_app/mosick'
+import { Route as AppMossRouteImport } from './routes/_app/moss'
+import { Route as AppMostoreRouteImport } from './routes/_app/mostore'
+import { Route as AppMotoolsRouteImport } from './routes/_app/motools'
+import { Route as AppMovieRouteImport } from './routes/_app/movie'
+import { Route as AppPlaygroundRouteImport } from './routes/_app/playground'
+import { Route as AppPortfolioRouteImport } from './routes/_app/portfolio'
+import { Route as AppStoneRouteImport } from './routes/_app/stone'
 
-const IndexRoute = IndexRouteImport.update({
+const AppRouteRoute = AppRouteRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppHelloRoute = AppHelloRouteImport.update({
+  id: '/hello',
+  path: '/hello',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppMonoteRoute = AppMonoteRouteImport.update({
+  id: '/monote',
+  path: '/monote',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppMosickRoute = AppMosickRouteImport.update({
+  id: '/mosick',
+  path: '/mosick',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppMossRoute = AppMossRouteImport.update({
+  id: '/moss',
+  path: '/moss',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppMostoreRoute = AppMostoreRouteImport.update({
+  id: '/mostore',
+  path: '/mostore',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppMotoolsRoute = AppMotoolsRouteImport.update({
+  id: '/motools',
+  path: '/motools',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppMovieRoute = AppMovieRouteImport.update({
+  id: '/movie',
+  path: '/movie',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppPlaygroundRoute = AppPlaygroundRouteImport.update({
+  id: '/playground',
+  path: '/playground',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppPortfolioRoute = AppPortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppStoneRoute = AppStoneRouteImport.update({
+  id: '/stone',
+  path: '/stone',
+  getParentRoute: () => AppRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof AppIndexRoute
+  '/hello': typeof AppHelloRoute
+  '/monote': typeof AppMonoteRoute
+  '/mosick': typeof AppMosickRoute
+  '/moss': typeof AppMossRoute
+  '/mostore': typeof AppMostoreRoute
+  '/motools': typeof AppMotoolsRoute
+  '/movie': typeof AppMovieRoute
+  '/playground': typeof AppPlaygroundRoute
+  '/portfolio': typeof AppPortfolioRoute
+  '/stone': typeof AppStoneRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/hello': typeof AppHelloRoute
+  '/monote': typeof AppMonoteRoute
+  '/mosick': typeof AppMosickRoute
+  '/moss': typeof AppMossRoute
+  '/mostore': typeof AppMostoreRoute
+  '/motools': typeof AppMotoolsRoute
+  '/movie': typeof AppMovieRoute
+  '/playground': typeof AppPlaygroundRoute
+  '/portfolio': typeof AppPortfolioRoute
+  '/stone': typeof AppStoneRoute
+  '/': typeof AppIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_app': typeof AppRouteRouteWithChildren
+  '/_app/hello': typeof AppHelloRoute
+  '/_app/monote': typeof AppMonoteRoute
+  '/_app/mosick': typeof AppMosickRoute
+  '/_app/moss': typeof AppMossRoute
+  '/_app/mostore': typeof AppMostoreRoute
+  '/_app/motools': typeof AppMotoolsRoute
+  '/_app/movie': typeof AppMovieRoute
+  '/_app/playground': typeof AppPlaygroundRoute
+  '/_app/portfolio': typeof AppPortfolioRoute
+  '/_app/stone': typeof AppStoneRoute
+  '/_app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/hello'
+    | '/monote'
+    | '/mosick'
+    | '/moss'
+    | '/mostore'
+    | '/motools'
+    | '/movie'
+    | '/playground'
+    | '/portfolio'
+    | '/stone'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/hello'
+    | '/monote'
+    | '/mosick'
+    | '/moss'
+    | '/mostore'
+    | '/motools'
+    | '/movie'
+    | '/playground'
+    | '/portfolio'
+    | '/stone'
+    | '/'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/_app/hello'
+    | '/_app/monote'
+    | '/_app/mosick'
+    | '/_app/moss'
+    | '/_app/mostore'
+    | '/_app/motools'
+    | '/_app/movie'
+    | '/_app/playground'
+    | '/_app/portfolio'
+    | '/_app/stone'
+    | '/_app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  AppRouteRoute: typeof AppRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/': {
+      id: '/_app/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/hello': {
+      id: '/_app/hello'
+      path: '/hello'
+      fullPath: '/hello'
+      preLoaderRoute: typeof AppHelloRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/monote': {
+      id: '/_app/monote'
+      path: '/monote'
+      fullPath: '/monote'
+      preLoaderRoute: typeof AppMonoteRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/mosick': {
+      id: '/_app/mosick'
+      path: '/mosick'
+      fullPath: '/mosick'
+      preLoaderRoute: typeof AppMosickRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/moss': {
+      id: '/_app/moss'
+      path: '/moss'
+      fullPath: '/moss'
+      preLoaderRoute: typeof AppMossRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/mostore': {
+      id: '/_app/mostore'
+      path: '/mostore'
+      fullPath: '/mostore'
+      preLoaderRoute: typeof AppMostoreRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/motools': {
+      id: '/_app/motools'
+      path: '/motools'
+      fullPath: '/motools'
+      preLoaderRoute: typeof AppMotoolsRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/movie': {
+      id: '/_app/movie'
+      path: '/movie'
+      fullPath: '/movie'
+      preLoaderRoute: typeof AppMovieRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/playground': {
+      id: '/_app/playground'
+      path: '/playground'
+      fullPath: '/playground'
+      preLoaderRoute: typeof AppPlaygroundRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/portfolio': {
+      id: '/_app/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof AppPortfolioRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/stone': {
+      id: '/_app/stone'
+      path: '/stone'
+      fullPath: '/stone'
+      preLoaderRoute: typeof AppStoneRouteImport
+      parentRoute: typeof AppRouteRoute
     }
   }
 }
 
+interface AppRouteRouteChildren {
+  AppHelloRoute: typeof AppHelloRoute
+  AppMonoteRoute: typeof AppMonoteRoute
+  AppMosickRoute: typeof AppMosickRoute
+  AppMossRoute: typeof AppMossRoute
+  AppMostoreRoute: typeof AppMostoreRoute
+  AppMotoolsRoute: typeof AppMotoolsRoute
+  AppMovieRoute: typeof AppMovieRoute
+  AppPlaygroundRoute: typeof AppPlaygroundRoute
+  AppPortfolioRoute: typeof AppPortfolioRoute
+  AppStoneRoute: typeof AppStoneRoute
+  AppIndexRoute: typeof AppIndexRoute
+}
+
+const AppRouteRouteChildren: AppRouteRouteChildren = {
+  AppHelloRoute: AppHelloRoute,
+  AppMonoteRoute: AppMonoteRoute,
+  AppMosickRoute: AppMosickRoute,
+  AppMossRoute: AppMossRoute,
+  AppMostoreRoute: AppMostoreRoute,
+  AppMotoolsRoute: AppMotoolsRoute,
+  AppMovieRoute: AppMovieRoute,
+  AppPlaygroundRoute: AppPlaygroundRoute,
+  AppPortfolioRoute: AppPortfolioRoute,
+  AppStoneRoute: AppStoneRoute,
+  AppIndexRoute: AppIndexRoute,
+}
+
+const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
+  AppRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  AppRouteRoute: AppRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

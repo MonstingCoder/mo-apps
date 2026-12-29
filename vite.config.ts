@@ -14,11 +14,11 @@ const config = defineConfig({
   plugins: [
     devtools(),
     nitro({ rollupConfig: { external: [/^@sentry\//] } }),
+    tailwindcss(),
     tanstackStart(),
     viteReact(),
     redact(),
     babel({ presets: [reactCompilerPreset()] }),
-    tailwindcss(),
   ],
 })
 

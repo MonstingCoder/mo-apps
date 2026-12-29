@@ -5,6 +5,7 @@ import { tanstackConfig } from '@tanstack/eslint-config'
 export default [
   ...tanstackConfig,
   {
+    plugins: ['simple-import-sort'],
     rules: {
       'import/no-cycle': 'off',
       'import/order': 'off',
