@@ -186,9 +186,8 @@ function SelectScrollDownButton({
   )
 }
 
-// my custom :
-const UTILS = {
-  // Select,
+export {
+  Select,
   SelectContent,
   SelectGroup,
   SelectItem,
@@ -198,15 +197,4 @@ const UTILS = {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-}
-
-export interface MySelectProps extends Omit<
-  Parameters<typeof Select>[0],
-  'children'
-> {
-  children: (props: typeof UTILS) => React.ReactNode
-}
-
-export function MySelectComp({ children, ...props }: MySelectProps) {
-  return <Select {...props}>{children(UTILS)}</Select>
 }

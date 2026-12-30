@@ -41,24 +41,25 @@ function RouteComponent() {
         )}
       >
         <header className="flex items-center gap-1 border-b border-slate-400 p-3 dark:border-slate-600">
-          <span onClick={() => setIsLight((prev) => !prev)}>
+          <button onClick={() => setIsLight((prev) => !prev)}>
             {isLight ? (
               <LuSun size={SIZE} className="animate-[spin_650ms_ease]" />
             ) : (
               <LuMoon size={SIZE} className="animate-[spin_650ms_ease]" />
             )}
-          </span>
+          </button>
           <span className="mx-auto text-3xl font-extralight tracking-widest uppercase select-none">
             Nice web app
           </span>
-          <LuArrowUp size={SIZE} onClick={() => handler(0)} />
+          <button onClick={() => handler(0)}>
+            <LuArrowUp size={SIZE} />
+          </button>
           <Link to="/portfolio" activeProps={{ className: 'hidden' }}>
             <LuHouse size={SIZE} />
           </Link>
-          <LuArrowDown
-            size={SIZE}
-            onClick={() => handler(ref.current!.scrollHeight)}
-          />
+          <button onClick={() => handler(ref.current!.scrollHeight)}>
+            <LuArrowDown size={SIZE} />
+          </button>
         </header>
         <div ref={ref} className="flex-1 overflow-auto px-2">
           <Outlet />
