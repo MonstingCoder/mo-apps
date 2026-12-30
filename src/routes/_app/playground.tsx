@@ -1,14 +1,3 @@
-import { Button } from '#/components/ui/button'
-import { Card, CardContent, CardFooter } from '#/components/ui/card'
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from '#/components/ui/select'
 import { createFileRoute } from '@tanstack/react-router'
 import { cn } from 'cn'
 import { useReducer, useState } from 'react'
@@ -21,6 +10,18 @@ import {
   LuPlus,
   LuX,
 } from 'react-icons/lu'
+
+import { Button } from '#/components/ui/button'
+import { Card, CardContent, CardFooter } from '#/components/ui/card'
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from '#/components/ui/select'
 
 export const Route = createFileRoute('/_app/playground')({
   component: RouteComponent,

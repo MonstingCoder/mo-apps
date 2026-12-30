@@ -14,10 +14,5 @@
   "intent": true,
   "version": 1,
   "framework": "react",
-  "chosenAddOns": [
-    "eslint",
-    "nitro",
-    "compiler",
-    "tanstack-query"
-  ]
+  "chosenAddOns": ["eslint", "nitro", "compiler", "tanstack-query"]
 }

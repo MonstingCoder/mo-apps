@@ -6,7 +6,7 @@ export const Route = createFileRoute('/_app/portfolio')({
 
 function RouteComponent() {
   return (
-    <ul className="list-disc list-inside">
+    <ul className="list-inside list-disc">
       <li>
         <Link to="/playground" className="link link-hover">
           Playground

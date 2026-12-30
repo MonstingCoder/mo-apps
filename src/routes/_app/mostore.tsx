@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Fragment } from 'react/jsx-runtime'
 import { createServerFn } from '@tanstack/react-start'
+import { Fragment } from 'react/jsx-runtime'
 
 const ITEMS = [
   { id: 1, name: 'macbook pro m6 max 16 inch' },
@@ -20,7 +20,7 @@ function RouteComponent() {
   const { items } = Route.useLoaderData()
   return (
     <>
-      <p className="w-fit mx-auto mb-5 text-3xl tracking-widest font-light">
+      <p className="mx-auto mb-5 w-fit text-3xl font-light tracking-widest">
         Welcome to MoStore!
       </p>
       {items.map(({ id, name }) => (
