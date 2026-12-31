@@ -77,6 +77,87 @@ function Calculator() {
     { label: LuDivide, val: ':' },
   ] as const
 
+  const evaluateExpression = (expression: string): string | null => {
+    const trimmedExpression = expression.trim()
+    if (trimmedExpression === '') {
+      return '0'
+    }
+
+    const tokens = trimmedExpression.split(/\s+/)
+    let index = 0
+
+    function parseOperand(): number | null {
+      let sign = 1
+      if (tokens[index] === '-') {
+        sign = -1
+        index += 1
+      }
+
+      const token = tokens[index]
+      if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(token)) {
+        return null
+      }
+
+      index += 1
+      const value = sign * Number(token)
+      return Number.isFinite(value) ? value : null
+    }
+
+    function parseMultiplication(): number | null {
+      let value = parseOperand()
+      if (value === null) {
+        return null
+      }
+
+      while (tokens[index] === 'x' || tokens[index] === ':') {
+        const operator = tokens[index]
+        index += 1
+
+        const next = parseOperand()
+        if (next === null || (operator === ':' && next === 0)) {
+          return null
+        }
+
+        value = operator === 'x' ? value * next : value / next
+        if (!Number.isFinite(value)) {
+          return null
+        }
+      }
+
+      return value
+    }
+
+    function parseAddition(): number | null {
+      let value = parseMultiplication()
+      if (value === null) {
+        return null
+      }
+
+      while (tokens[index] === '+' || tokens[index] === '-') {
+        const operator = tokens[index]
+        index += 1
+
+        const next = parseMultiplication()
+        if (next === null) {
+          return null
+        }
+
+        value = operator === '+' ? value + next : value - next
+        if (!Number.isFinite(value)) {
+          return null
+        }
+      }
+
+      return value
+    }
+
+    const result = parseAddition()
+    if (result === null || index !== tokens.length) {
+      return null
+    }
+
+    return String(Number(result.toPrecision(12)))
+  }
   const [display, dispatch] = useReducer(
     (prev, action: { val: string | number } | 'del' | 'clear' | 'calc') => {
       let prev_ = prev
@@ -97,7 +178,7 @@ function Calculator() {
           prev_ = ''
           break
         case 'calc':
-          prev_ = 'Error'
+          prev_ = evaluateExpression(prev_) ?? 'Error'
           break
         default:
           if (prev_ === 'Error') {
