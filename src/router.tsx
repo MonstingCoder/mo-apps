@@ -14,7 +14,7 @@ export function getRouter() {
     scrollRestoration: true,
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
-    defaultPendingMs: 500,
+    defaultPendingMs: 400,
     defaultPendingComponent: () => (
       <div className="flex h-full max-h-screen items-center justify-center">
         <LuLoaderCircle
